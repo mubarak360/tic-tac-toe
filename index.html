@@ -3,29 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tic Tac Toe Game</title>
+  <meta name="theme-color" content="#171b3d">
+  <title>Tic Tac Toe — Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="msg-container hide">
-    <p id="msg">Winner</p>
-    <button id="new-btn">New Game</button>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow"><span></span> CLASSIC GAME, FRESH LOOK</p>
+      <h1>Tic <em>Tac</em> Toe</h1>
+      <p class="subtitle">A little strategy. A lot of fun.</p>
+    </header>
+    <section class="game-card" aria-label="Tic tac toe game">
+      <div class="game-topbar">
+        <div class="mode-control" role="group" aria-label="Game mode">
+          <button class="mode-btn active" data-mode="ai" type="button">Vs AI</button>
+          <button class="mode-btn" data-mode="friend" type="button">2 Players</button>
+        </div>
+        <button class="icon-btn" id="reset-scores" type="button" title="Reset scores" aria-label="Reset scores">↻</button>
+      </div>
+      <div class="scoreboard" aria-label="Scoreboard">
+        <div class="score player-o"><span class="score-label">YOU <b>O</b></span><strong id="o-score">0</strong></div>
+        <div class="round-info"><span>ROUND <b id="round-number">1</b></span><small id="turn-label">YOUR TURN</small></div>
+        <div class="score player-x"><span class="score-label" id="x-label">AI <b>X</b></span><strong id="x-score">0</strong></div>
+      </div>
+      <div class="board" id="board" role="grid" aria-label="Game board">
+        <button class="cell" data-index="0" role="gridcell" aria-label="Top left"></button>
+        <button class="cell" data-index="1" role="gridcell" aria-label="Top center"></button>
+        <button class="cell" data-index="2" role="gridcell" aria-label="Top right"></button>
+        <button class="cell" data-index="3" role="gridcell" aria-label="Middle left"></button>
+        <button class="cell" data-index="4" role="gridcell" aria-label="Center"></button>
+        <button class="cell" data-index="5" role="gridcell" aria-label="Middle right"></button>
+        <button class="cell" data-index="6" role="gridcell" aria-label="Bottom left"></button>
+        <button class="cell" data-index="7" role="gridcell" aria-label="Bottom center"></button>
+        <button class="cell" data-index="8" role="gridcell" aria-label="Bottom right"></button>
+      </div>
+      <button class="new-round" id="new-round" type="button">New round <span>→</span></button>
+    </section>
+    <p class="footer-note">FIRST TO MAKE A LINE WINS</p>
+  </main>
+  <div class="modal hidden" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-content"><span class="result-mark" id="result-mark">✦</span><p class="eyebrow">ROUND COMPLETE</p><h2 id="result-title">You win!</h2><p id="result-message">That was a clever move.</p><button class="play-again" id="play-again" type="button">Play again <span>→</span></button></div>
   </div>
-  <h1>Tic-Tac-Toe</h1>
-  <div class="container">
-    <div class="game">
-    <button class="box"></button>
-    <button class="box"></button>
-    <button class="box"></button>
-    <button class="box"></button>
-    <button class="box"></button>
-    <button class="box"></button>
-    <button class="box"></button>
-    <button class="box"></button>
-    <button class="box"></button>
-  </div>
-  </div>
-  <button id="reset-btn" type="reset">Reset</button>
   <script src="app.js"></script>
 </body>
 </html>
